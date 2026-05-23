@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0f172a">
+    <title>Smart Dashboard | Météo + Actualités</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="glass-header">
+            <div class="logo-area">
+                <i class="fas fa-cloud-sun"></i>
+                <h1>Smart<span>Dashboard</span></h1>
+            </div>
+            
+            <div class="search-area">
+                <div class="search-wrapper">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="citySearch" placeholder="Rechercher une ville..." autocomplete="off">
+                    <button id="searchBtn" class="search-btn">
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="header-actions">
+                <button id="refreshWeatherBtn" class="icon-btn" title="Actualiser la météo">
+                    <i class="fas fa-sync-alt"></i>
+                </button>
+                <button id="themeToggle" class="theme-btn">
+                    <i class="fas fa-moon"></i>
+                    <i class="fas fa-sun"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Horloge Section -->
+            <section class="widget clock-widget glass">
+                <div class="clock-container">
+                    <div class="time-display">
+                        <span id="hours">00</span>
+                        <span class="separator">:</span>
+                        <span id="minutes">00</span>
+                        <span id="seconds">00</span>
+                    </div>
+                    <div class="date-display">
+                        <span id="dayName">Lundi</span>
+                        <span id="fullDate">1 Janvier 2024</span>
+                    </div>
+                </div>
+                <div class="clock-decoration">
+                    <i class="fas fa-clock"></i>
+                </div>
+            </section>
+
+            <!-- Météo Section Principale -->
+            <section class="widget weather-widget glass" id="weatherWidget">
+                <div class="widget-header">
+                    <h2><i class="fas fa-cloud-sun-rain"></i> Météo</h2>
+                    <div class="temp-control">
+                        <button id="tempUnitToggle" class="unit-btn">°C</button>
+                    </div>
+                </div>
+                <div id="weatherContent">
+                    <div class="loading-spinner">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Chargement météo...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Prévisions 5 jours -->
+            <section class="widget forecast-widget glass">
+                <div class="widget-header">
+                    <h2><i class="fas fa-calendar-week"></i> Prévisions 5 jours</h2>
+                </div>
+                <div id="forecastContent" class="forecast-grid">
+                    <div class="loading-spinner">
+                        <i class="fas fa-spinner fa-spin"></i>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Géolocalisation -->
+            <section class="widget location-widget glass">
+                <div class="widget-header">
+                    <h2><i class="fas fa-map-marker-alt"></i> Ma Position</h2>
+                </div>
+                <div id="locationContent">
+                    <div class="loading-spinner">
+                        <i class="fas fa-spinner fa-spin"></i>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Actualités Tech -->
+            <section class="widget news-widget glass">
+                <div class="widget-header">
+                    <h2><i class="fas fa-newspaper"></i> Actualités Tech</h2>
+                    <div class="news-controls">
+                        <select id="newsCategory" class="category-select">
+                            <option value="technology">Technologie</option>
+                            <option value="ai">IA</option>
+                            <option value="gaming">Jeux Vidéo</option>
+                            <option value="cybersecurity">Cybersécurité</option>
+                            <option value="smartphones">Smartphones</option>
+                        </select>
+                        <div class="search-news">
+                            <input type="text" id="newsSearch" placeholder="Rechercher...">
+                            <button id="searchNewsBtn"><i class="fas fa-search"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div id="newsContent" class="news-grid">
+                    <div class="loading-spinner">
+                        <i class="fas fa-spinner fa-spin"></i>
+                    </div>
+                </div>
+                <div class="pagination-controls" id="paginationControls">
+                    <button id="prevPage" disabled><i class="fas fa-chevron-left"></i> Précédent</button>
+                    <span id="pageInfo">Page 1</span>
+                    <button id="nextPage">Suivant <i class="fas fa-chevron-right"></i></button>
+                </div>
+            </section>
+
+            <!-- Widget IA Conseil -->
+            <section class="widget ai-tip-widget glass">
+                <div class="widget-header">
+                    <h2><i class="fas fa-robot"></i> Conseil IA Météo</h2>
+                </div>
+                <div id="aiTipContent">
+                    <p class="ai-tip-text">Chargement du conseil personnalisé...</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Notification Permission Toast -->
+    <div id="notificationToast" class="toast-message">
+        <i class="fas fa-bell"></i>
+        <span>Activer les notifications météo ?</span>
+        <button id="enableNotifications">Activer</button>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
